@@ -1,12 +1,13 @@
 // api/webhook.js — Webhook do WhatsApp Business Cloud API (Método LEAD / Suporte LEAD)
 // Rota serverless na Vercel, dentro do projeto painel-lead.
+// O projeto usa ESM ("type": "module"), por isso este arquivo usa export default.
 // GET  -> verificação da Meta (hub.mode=subscribe + hub.verify_token)
 // POST -> eventos do WhatsApp (mensagens recebidas e status), logados no console da Vercel.
 // Variáveis de ambiente na Vercel (projeto painel-lead, produção):
 //   WHATSAPP_VERIFY_TOKEN — criado em 2026-12-06, mesmo valor a informar no app da Meta.
 //   WHATSAPP_APP_SECRET   — segredo do app Meta (Settings > Basic > App Secret), opcional;
 //                           sem ele, a assinatura não é validada e o evento é aceito com aviso no log.
-const crypto = require('crypto');
+import crypto from 'node:crypto';
 
 function verifySignature(req, rawBody) {
   const secret = process.env.WHATSAPP_APP_SECRET;
@@ -22,7 +23,7 @@ function verifySignature(req, rawBody) {
   }
 }
 
-module.exports = async (req, res) => {
+export default async function handler(req, res) {
   // Verificação da Meta
   if (req.method === 'GET') {
     const mode = req.query['hub.mode'];
@@ -92,4 +93,4 @@ module.exports = async (req, res) => {
 
   // A Meta exige resposta 200 rápida; o processamento acontece a partir dos logs.
   return res.status(200).send('EVENT_RECEIVED');
-};
+}

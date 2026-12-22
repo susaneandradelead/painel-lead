@@ -1,0 +1,24 @@
+{
+  "rewrites": [
+    {
+      "source": "/((?!30-pedidos(?:/.*)?|api/lead-30-pedidos).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "susaneandrade.com.br"
+        }
+      ],
+      "destination": "/30-pedidos/"
+    },
+    {
+      "source": "/((?!30-pedidos(?:/.*)?|api/lead-30-pedidos).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.susaneandrade.com.br"
+        }
+      ],
+      "destination": "/30-pedidos/"
+    }
+  ]
+}
